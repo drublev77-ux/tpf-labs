@@ -409,6 +409,13 @@ TPL = """<!DOCTYPE html>
     <div class="faq">{faq_html}</div>
   </div>
 </section>
+<section id="reads" class="alt">
+  <div class="wrap">
+    <span class="over">{nav_blog}</span><br><h2>{reads_h}</h2>
+    <div class="grid g3 reads">{reads_html}</div>
+    <p style="text-align:center;margin-top:22px"><a class="btn sec" href="{blog_url}">{reads_all}</a></p>
+  </div>
+</section>
 <section id="about" class="about">
   <div class="wrap">
     <span class="over">{about_over}</span><br><h2>{about_h}</h2>
@@ -533,9 +540,42 @@ def page(c, lang):
         film_over=FILM[lang]["over"], film_h=FILM[lang]["h"], film_s=FILM[lang]["s"],
         foot_l=c["foot_l"], foot_r=c["foot_r"],
         og_alt=SEO[lang]["og_alt"], hero_alt=SEO[lang]["hero_alt"], hero_cap=SEO[lang]["hero_cap"],
-        nav_blog=SEO[lang]["blog"], hreflang=HREFLANG,
+        nav_blog=SEO[lang]["blog"], hreflang=HREFLANG, reads_h=READS[lang][0], reads_all=READS[lang][1], reads_html=reads_html(lang),
         og_locale_alt="\n".join(f'<meta property="og:locale:alternate" content="{v}">' for k,v in OG_LOC.items() if k!=lang))
     return html
+
+
+READS = {"en": ("Guides for blueberry growers", "All articles"),
+         "ru": ("Материалы для хозяйств", "Все статьи"),
+         "nl": ("Gidsen voor telers", "Alle artikelen"),
+         "pl": ("Poradniki dla plantatorów", "Wszystkie artykuły"),
+         "zh": ("种植者指南", "所有文章")}
+READ_MORE = {"en": "Read →", "ru": "Читать →", "nl": "Lezen →", "pl": "Czytaj →", "zh": "阅读 →"}
+
+def _articles(lang):
+    """Front matter of the blog articles in one language, newest first."""
+    d = os.path.join(os.path.dirname(os.path.abspath(__file__)), "content", "blog", lang)
+    out = []
+    if os.path.isdir(d):
+        for fn in sorted(os.listdir(d)):
+            if not fn.endswith(".md"):
+                continue
+            meta, body = {}, open(os.path.join(d, fn), encoding="utf-8").read().split("---", 2)
+            for line in body[1].strip().splitlines():
+                if ":" in line:
+                    k, v = line.split(":", 1)
+                    meta[k.strip()] = v.strip().strip('"')
+            meta["lang"] = lang
+            out.append(meta)
+    return sorted(out, key=lambda m: m.get("date", ""), reverse=True)
+
+def reads_html(lang, n=3):
+    """Up to n article cards: the page's own language first, English to fill the rest."""
+    own = _articles(lang)
+    picks = own[:n] + ([m for m in _articles("en")][: n - len(own[:n])] if lang != "en" else [])
+    return "".join(
+        f'<a class="card read" href="/blog/{m["lang"]}/{m["slug"]}/"><h3>{m["title"]}</h3>'
+        f'<p>{m["description"]}</p><div class="spec">{READ_MORE[lang]}</div></a>' for m in picks[:n])
 
 # Pages are written straight into the site root that Vercel serves (no manual copy step)
 ROOT = os.path.dirname(os.path.abspath(__file__))

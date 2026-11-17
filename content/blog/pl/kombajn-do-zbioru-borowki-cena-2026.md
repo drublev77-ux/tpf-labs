@@ -29,7 +29,7 @@ Te modele rozkładają ryzyko w różny sposób. Przy zakupie całe ryzyko ponos
 
 **Otrząsarki prowadzone i montowane na małym ciągniku.** Tańsze w zakupie i eksploatacji, ale z tym samym kompromisem: maszyna otrząsa cały krzew, więc dojrzałe i zielone owoce spadają razem, a borówka trafia do przetwórstwa, nie do łubianki.
 
-**Roboty do selektywnego zbioru.** Najmłodsza kategoria i jedyna, która zachowuje jakość na rynek świeży, bo zbiera owoc po owocu. Ma też najkrótszą historię cen, i właśnie dlatego istnieje model dzierżawy sezonowej: plantator może sprawdzić, ile robot jest wart na jego rzędach, zanim zainwestuje.
+**Roboty do selektywnego zbioru.** Najmłodsza kategoria i jedyna, która zachowuje jakość na rynek świeży, bo zbiera owoc po owocu. Ma też najkrótszą historię cen, i właśnie dlatego istnieje model dzierżawy sezonowej: plantator może sprawdzić, ile robot jest wart na jego rzędach, zanim zainwestuje. Jak działa taka maszyna, opisujemy w artykule [robot do zbioru borówki](/blog/pl/robot-do-zbioru-borowki/).
 
 ## Koszt za kilogram: liczba, która decyduje
 

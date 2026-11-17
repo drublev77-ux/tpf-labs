@@ -6,6 +6,7 @@ date: 2026-11-03
 lang: en
 slug: blueberry-picking-robot-how-it-works
 cluster: machines
+group: picking-robot
 ---
 
 # Blueberry picking robot: how selective harvesting works, and when it pays
